@@ -2,6 +2,7 @@ import type { FilterStateProps } from "../lib/filter";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/utils";
 import { IconClose, IconSpinner } from "../icons";
+import { FieldLabel } from "./InfoTip";
 
 /* Base compartilhada por Input, Select e SearchInput: superfície de card com
    borda visível e sombra sutil, pra parecer clicável de longe. */
@@ -16,6 +17,8 @@ export const fieldClass = cn(
 
 export type InputProps = ComponentProps<"input"> & FilterStateProps & {
     label?: string;
+    /** Explicação do campo num ícone "i" ao lado do rótulo (tooltip). */
+    info?: ReactNode;
     error?: string;
     /** Texto de apoio abaixo do campo; quando há `error`, o erro o substitui. */
     hint?: ReactNode;
@@ -28,7 +31,7 @@ export type InputProps = ComponentProps<"input"> & FilterStateProps & {
     loading?: boolean;
 };
 
-export function Input({ className, label, error, hint, labelAction, suffix, onClear, loading, id, filterActive, ...props }: InputProps) {
+export function Input({ className, label, info, error, hint, labelAction, suffix, onClear, loading, id, filterActive, ...props }: InputProps) {
     const hasAdornment = suffix || onClear || loading;
 
     const input = (
@@ -76,15 +79,13 @@ export function Input({ className, label, error, hint, labelAction, suffix, onCl
     return (
         <div className="flex w-full min-w-0 flex-col gap-1.5">
             {label && (
-                <div className="flex items-center justify-between">
-                    <label htmlFor={id} className="text-[12px] font-semibold text-foreground/80">
-                        {label}
-                    </label>
+                <div className="flex items-center justify-between gap-2">
+                    <FieldLabel label={label} info={info} htmlFor={id} />
                     {labelAction && (
                         <button
                             type="button"
                             onClick={labelAction.onClick}
-                            className="cursor-pointer text-[12px] font-semibold text-brand transition-opacity hover:opacity-80"
+                            className="shrink-0 cursor-pointer text-[12px] font-semibold text-brand transition-opacity hover:opacity-80"
                         >
                             {labelAction.label}
                         </button>

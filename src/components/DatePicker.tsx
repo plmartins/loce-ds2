@@ -1,11 +1,12 @@
 import type { FilterStateProps } from "../lib/filter";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../lib/utils";
 import { anchoredPosition, naturalWidth, type AnchoredPosition } from "../lib/popover";
 import { fieldClass } from "./Input";
 import { IconCalendar, IconClose } from "../icons";
 import { Calendar } from "../primitives/calendar";
+import { FieldLabel } from "./InfoTip";
 
 function getPortalContainer(trigger: HTMLElement | null): HTMLElement {
     if (!trigger) return document.body;
@@ -16,6 +17,8 @@ function getPortalContainer(trigger: HTMLElement | null): HTMLElement {
 
 export type DatePickerProps = FilterStateProps & {
     label?: string;
+    /** Explicação do campo num ícone "i" ao lado do rótulo (tooltip). */
+    info?: ReactNode;
     value?: Date;
     onChange?: (date: Date | undefined) => void;
     placeholder?: string;
@@ -27,7 +30,7 @@ export type DatePickerProps = FilterStateProps & {
     maxDate?: Date;
 };
 
-export function DatePicker({ label, value, onChange, placeholder = "Selecione uma data", error, disabled, clearable = true, className, minDate, maxDate, filterActive }: DatePickerProps) {
+export function DatePicker({ label, info, value, onChange, placeholder = "Selecione uma data", error, disabled, clearable = true, className, minDate, maxDate, filterActive }: DatePickerProps) {
     const [open, setOpen] = useState(false);
     const [coords, setCoords] = useState<AnchoredPosition>({ top: 0, left: 0 });
     const triggerRef = useRef<HTMLButtonElement>(null);
@@ -70,7 +73,7 @@ export function DatePicker({ label, value, onChange, placeholder = "Selecione um
 
     return (
         <div className={cn("flex w-full flex-col gap-1.5", className)}>
-            {label && <span className="text-[12px] font-semibold text-foreground/80">{label}</span>}
+            {label && <FieldLabel as="span" label={label} info={info} />}
             <button
                 ref={triggerRef}
                 type="button"

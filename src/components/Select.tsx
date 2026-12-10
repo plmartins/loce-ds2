@@ -4,6 +4,7 @@ import { cn } from "../lib/utils";
 import { fieldClass } from "./Input";
 import { IconCheck, IconChevronDown, IconSpinner, IconFilters, IconClose } from "../icons";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../primitives/dropdown-menu";
+import { FieldLabel } from "./InfoTip";
 
 export type SelectOption = { value: string | number; label: string; icon?: ReactNode };
 
@@ -17,6 +18,8 @@ export type SelectProps = FilterStateProps & {
     /** Leading icon when the selected option does not provide its own. */
     icon?: ReactNode;
     label?: string;
+    /** Explicação do campo num ícone "i" ao lado do rótulo (tooltip). */
+    info?: ReactNode;
     /** Ação inline ao lado do label (ex.: "Criar novo"). */
     labelAction?: { label: string; onClick: () => void };
     error?: string;
@@ -27,7 +30,7 @@ export type SelectProps = FilterStateProps & {
 };
 
 /** Select com dropdown estilizado do DS (não usa o popup nativo do SO). */
-export function Select({ options, value, onChange, placeholder = "Selecionar", icon, label, labelAction, error, loading, disabled, className, filterActive, onClearFilter }: SelectProps) {
+export function Select({ options, value, onChange, placeholder = "Selecionar", icon, label, info, labelAction, error, loading, disabled, className, filterActive, onClearFilter }: SelectProps) {
     const neutralOption = options.find((opt) => opt.value === "" || opt.value === "all");
     const clearFilter = onClearFilter ?? (neutralOption && onChange ? () => onChange(String(neutralOption.value)) : undefined);
     const selected = options.find((opt) => String(opt.value) === String(value ?? ""));
@@ -96,13 +99,13 @@ export function Select({ options, value, onChange, placeholder = "Selecionar", i
     return (
         <div className="flex w-full min-w-0 flex-col gap-1.5">
             {label && (
-                <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-semibold text-foreground/80">{label}</span>
+                <div className="flex items-center justify-between gap-2">
+                    <FieldLabel as="span" label={label} info={info} />
                     {labelAction && (
                         <button
                             type="button"
                             onClick={labelAction.onClick}
-                            className="cursor-pointer text-[12px] font-semibold text-brand transition-opacity hover:opacity-80"
+                            className="shrink-0 cursor-pointer text-[12px] font-semibold text-brand transition-opacity hover:opacity-80"
                         >
                             {labelAction.label}
                         </button>

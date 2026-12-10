@@ -64,6 +64,30 @@ src/
 showcase/     playground Vite local
 ```
 
+### Explicação de campo (ícone "i")
+
+Padrão da suíte Loce: texto que explica um campo ou bloco vai num ícone "i"
+com tooltip, nunca em parágrafo corrido no formulário. Tela nova já nasce
+assim; tela antiga migra quando for alterada. Tooltip com 1 a 3 frases; aviso
+acionável (algo que a pessoa precisa fazer) pode continuar visível.
+
+`Input`, `Select`, `Textarea`, `TimeInput`, `ComboBox`, `DatePicker`,
+`DateRangePicker` e `MultiSelect` aceitam `info?: ReactNode`: o "i" aparece ao
+lado do rótulo e o rótulo trunca em vez de quebrar linha (rótulo em 2 linhas
+desalinha campos lado a lado). Sem `info`, nada muda. Fora de campo (título de
+bloco, switch, cabeçalho), use `InfoTip` direto; `FieldLabel` serve pra
+adapters que desenham o próprio rótulo.
+
+```tsx
+import { Input, InfoTip } from "loce-ds2";
+
+<Input label="FCP no custo" info="Fundo de Combate à Pobreza pago na compra. Só compõe o custo." />
+<span className="flex items-center gap-1.5">Produto com ST <InfoTip>ICMS já recolhido antes na cadeia.</InfoTip></span>
+```
+
+O "i" é um botão (abre no foco pelo teclado) e não dispara o `<summary>` nem o
+`<label>` em volta. Validação: `npm run build && node --test tests/info-tip.test.mjs`.
+
 ### Filtros de listagem
 
 `Input`, `SearchInput`, `Select`, `NativeSelect`, `ComboBox`, `DatePicker` e

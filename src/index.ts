@@ -31,6 +31,7 @@ export {
     DialogFooter,
 } from "./primitives/dialog";
 export { Tooltip, type TooltipProps } from "./components/Tooltip";
+export { InfoTip, FieldLabel, type InfoTipProps, type FieldLabelProps } from "./components/InfoTip";
 export { Avatar, type AvatarProps } from "./components/Avatar";
 export { FaceAvatar, type FaceAvatarProps } from "./components/FaceAvatar";
 export { IconTile, type IconTileProps, type IconTileTone } from "./components/IconTile";

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "../lib/utils";
 import { fieldClass } from "./Input";
 import { IconChevronDown, IconClose, IconSpinner } from "../icons";
+import { FieldLabel } from "./InfoTip";
 
 export type ComboBoxOption = {
     value: string;
@@ -18,7 +19,9 @@ export type ComboBoxProps = FilterStateProps & {
     value: ComboBoxOption | null;
     onChange: (option: ComboBoxOption | null) => void;
     label?: string;
-    /** Elemento extra ao lado do label (ex.: tooltip de ajuda, botão "criar"). */
+    /** Explicação do campo num ícone "i" ao lado do rótulo (tooltip). */
+    info?: ReactNode;
+    /** Elemento extra ao lado do label (ex.: botão "criar"). */
     labelExtra?: ReactNode;
     error?: string;
     placeholder?: string;
@@ -48,6 +51,7 @@ export function ComboBox({
     value,
     onChange,
     label,
+    info,
     labelExtra,
     error,
     placeholder = "Buscar...",
@@ -245,8 +249,8 @@ export function ComboBox({
     return (
         <div className="flex w-full min-w-0 flex-col gap-1.5">
             {label && (
-                <div className="flex items-center justify-between">
-                    <span className="text-[12px] font-semibold text-foreground/80">{label}</span>
+                <div className="flex items-center justify-between gap-2">
+                    <FieldLabel as="span" label={label} info={info} />
                     {labelExtra}
                 </div>
             )}

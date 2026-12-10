@@ -1,5 +1,5 @@
 import type { FilterStateProps } from "../lib/filter";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { DateRange } from "react-day-picker";
 import { cn } from "../lib/utils";
@@ -7,6 +7,7 @@ import { anchoredPosition, naturalWidth, type AnchoredPosition } from "../lib/po
 import { fieldClass } from "./Input";
 import { IconCalendar, IconClose } from "../icons";
 import { Calendar } from "../primitives/calendar";
+import { FieldLabel } from "./InfoTip";
 
 function getPortalContainer(trigger: HTMLElement | null): HTMLElement {
     if (!trigger) return document.body;
@@ -25,6 +26,8 @@ export type DateRangePreset = {
 
 export type DateRangePickerProps = FilterStateProps & {
     label?: string;
+    /** Explicação do campo num ícone "i" ao lado do rótulo (tooltip). */
+    info?: ReactNode;
     /** Intervalo completo (from e to). Parciais nunca vazam pelo onChange. */
     value?: DateRange;
     onChange?: (range: DateRange | undefined) => void;
@@ -65,6 +68,7 @@ const fmt = (date: Date) =>
  */
 export function DateRangePicker({
     label,
+    info,
     value,
     onChange,
     placeholder = "Selecione um período",
@@ -151,7 +155,7 @@ export function DateRangePicker({
 
     return (
         <div className={cn("flex w-full flex-col gap-1.5", className)}>
-            {label && <span className="text-[12px] font-semibold text-foreground/80">{label}</span>}
+            {label && <FieldLabel as="span" label={label} info={info} />}
             <button
                 ref={triggerRef}
                 type="button"

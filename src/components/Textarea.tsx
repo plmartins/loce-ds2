@@ -1,9 +1,12 @@
-import { useEffect, useId, useRef, type ComponentProps, type Ref } from "react";
+import { useEffect, useId, useRef, type ComponentProps, type ReactNode, type Ref } from "react";
 import { cn } from "../lib/utils";
 import { IconSpinner } from "../icons";
+import { FieldLabel } from "./InfoTip";
 
 export type TextareaProps = Omit<ComponentProps<"textarea">, "onChange"> & {
     label?: string;
+    /** Explicação do campo num ícone "i" ao lado do rótulo (tooltip). */
+    info?: ReactNode;
     loading?: boolean;
     error?: string;
     autoResize?: boolean;
@@ -15,7 +18,7 @@ export type TextareaProps = Omit<ComponentProps<"textarea">, "onChange"> & {
     ref?: Ref<HTMLTextAreaElement>;
 };
 
-export function Textarea({ className, label, loading, error, autoResize = true, resizable = false, onSubmit, onChange, ref, id, ...props }: TextareaProps) {
+export function Textarea({ className, label, info, loading, error, autoResize = true, resizable = false, onSubmit, onChange, ref, id, ...props }: TextareaProps) {
     const internalRef = useRef<HTMLTextAreaElement | null>(null);
     const generatedId = useId();
     const fieldId = id ?? generatedId;
@@ -63,7 +66,7 @@ export function Textarea({ className, label, loading, error, autoResize = true, 
 
     return (
         <div className="flex w-full flex-col gap-1.5">
-            {label && <label htmlFor={fieldId} className="text-[12px] font-semibold text-foreground/80">{label}</label>}
+            {label && <FieldLabel label={label} info={info} htmlFor={fieldId} />}
             <div className={cn(
                 "relative w-full rounded-xl border border-border bg-card p-1 shadow-xs",
                 "transition-[border-color,box-shadow] duration-150 hover:border-ring/50",

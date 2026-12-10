@@ -50,6 +50,7 @@ Legenda: ✅ renasceu no ds2 · 🔨 em progresso · ⬜ pendente
 | PaginationBar | ✅ | |
 | Badge | ✅ | |
 | Tooltip | ✅ | |
+| InfoTip + FieldLabel | ✅ | ícone "i" com explicação no tooltip; prop `info` nos campos com rótulo |
 | LabelBadge | ⬜ | |
 | Card (+Header/Content/Footer) | ✅ | |
 | ConfigCard / SectionCard | ✅ | header com tile de ícone |

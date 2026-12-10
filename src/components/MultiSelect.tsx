@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../lib/utils";
 import { IconCheck, IconClose, IconPlus, IconSearch } from "../icons";
 import { Avatar } from "./Avatar";
+import { FieldLabel } from "./InfoTip";
 
 export type MultiSelectOption = {
     value: string;
@@ -13,6 +14,8 @@ export type MultiSelectOption = {
 
 export type MultiSelectProps = {
     label?: string;
+    /** Explicação do campo num ícone "i" ao lado do rótulo (tooltip). */
+    info?: ReactNode;
     options: MultiSelectOption[];
     value: string[];
     onChange: (value: string[]) => void;
@@ -37,7 +40,7 @@ type MenuCoords = { top: number; left: number; width: number; maxHeight: number 
  * pra cima quando falta espaço embaixo e nunca passa da borda da tela; com
  * muitas opções ganha busca.
  */
-export function MultiSelect({ label, options, value, onChange, placeholder, addLabel = "Adicionar", searchable, searchPlaceholder = "Buscar", className }: MultiSelectProps) {
+export function MultiSelect({ label, info, options, value, onChange, placeholder, addLabel = "Adicionar", searchable, searchPlaceholder = "Buscar", className }: MultiSelectProps) {
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState("");
     const [coords, setCoords] = useState<MenuCoords>({ top: 0, left: 0, width: 0, maxHeight: MENU_MAX_HEIGHT });
@@ -105,7 +108,7 @@ export function MultiSelect({ label, options, value, onChange, placeholder, addL
 
     return (
         <div className={cn("flex flex-col gap-1.5", className)}>
-            {label && <span className="text-[12px] font-semibold text-foreground/80">{label}</span>}
+            {label && <FieldLabel as="span" label={label} info={info} />}
             <div ref={triggerRef} className="flex flex-wrap items-center gap-1.5">
                 {selectedOptions.map((opt) => (
                     <span key={opt.value} className="flex items-center gap-1.5 rounded-full border border-border bg-card py-1 pl-1 pr-2 shadow-xs">
